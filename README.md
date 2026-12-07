@@ -57,11 +57,21 @@
 
 ### CachyOS / Arch Linux
 
-Готовый пакет из раздела **Releases**:
+Готовый пакет из раздела **Releases**. Сначала добавьте ключ проекта
+в доверенные (отпечаток ниже), иначе `pacman` отклонит подпись:
 
 ```bash
+gpg --import release-key.asc
+sudo pacman-key --add release-key.asc
+sudo pacman-key --lsign-key 1721F11B020E85AD6BC16D66BCA840E385127BA5
 sudo pacman -U redragon-m602ks-1.0.0-1-any.pkg.tar.zst
 ```
+
+Отпечаток GPG-ключа:
+`1721 F11B 020E 85AD 6BC1 6D66 BCA8 40E3 8512 7BA5`.
+
+Если не хотите добавлять ключ в pacman, используйте универсальный
+`install.sh` из архива ниже.
 
 Сборка из исходников:
 
@@ -185,8 +195,10 @@ redragon-m602ks --demo          # GUI без мыши
 - Пакет и исходники можно проверить по `SHA256SUMS` и подписи
   `SHA256SUMS.sig` из Releases:
   `./packaging/verify-release.sh dist`.
-  Отпечаток ключа: `SHA256:vi7q+be92iwb/KFVU5BKlXbsSnbsALPfQ3xL8/sSD3c`.
-  Для пакета Arch дополнительно можно использовать `makepkg --sign`.
+  Отпечаток SSH-ключа: `SHA256:vi7q+be92iwb/KFVU5BKlXbsSnbsALPfQ3xL8/sSD3c`.
+  Пакет Arch подписан GPG-ключом
+  `1721 F11B 020E 85AD 6BC1 6D66 BCA8 40E3 8512 7BA5` (файл
+  `redragon-m602ks-1.0.0-1-any.pkg.tar.zst.sig`).
 
 Это **не DRM**: проект под GPL-3.0-or-later, код можно изучать и изменять.
 Проверка целостности защищает от незаметной подмены установленных файлов,

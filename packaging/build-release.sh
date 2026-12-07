@@ -36,6 +36,15 @@ p.write_text(text)
 PY
 ( cd packaging/arch && makepkg -f --nodeps --nocheck )
 cp packaging/arch/*.pkg.tar.zst "$DIST/"
+PKG="$(ls "$DIST"/*.pkg.tar.zst | head -1)"
+GPG_HOME="${REDRAGON_GPG_HOME:-$HOME/.config/redragon-m602ks/gnupg}"
+if [ -d "$GPG_HOME" ]; then
+  FPR="$(GNUPGHOME="$GPG_HOME" gpg --list-secret-keys --with-colons 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')"
+  if [ -n "$FPR" ]; then
+    GNUPGHOME="$GPG_HOME" gpg --detach-sign --local-user "$FPR" "$PKG"
+    echo "    Подпись пакета: $(basename "$PKG").sig"
+  fi
+fi
 
 echo "==> Контрольные суммы"
 ( cd "$DIST" && sha256sum ./* > SHA256SUMS )

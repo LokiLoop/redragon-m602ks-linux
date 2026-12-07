@@ -9,7 +9,7 @@ packaging/arch/pkg/
 packaging/arch/*.tar.gz
 packaging/arch/*.pkg.tar.zst
 packaging/arch/*.sig
-*.asc
+SHA256SUMS.asc
 # release signing private key (never commit)
 release-signing
 *.pem
