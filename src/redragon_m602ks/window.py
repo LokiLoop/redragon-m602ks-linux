@@ -1210,14 +1210,14 @@ class MainWindow(Adw.ApplicationWindow):
         dlg = Adw.AboutDialog(
             application_name="Redragon M602-KS для Linux",
             application_icon=APP_ID,
-            developer_name="Свободная реализация",
+            developer_name="LokiLoop",
             version=APP_VERSION,
             comments="Нативная программа управления мышью Redragon M602-KS "
                      "для GNOME. Настройки DPI, подсветки, кнопок и макросов "
                      "записываются в память мыши по протоколу SinoWealth.",
             license_type=Gtk.License.GPL_3_0,
-            website="https://www.redragonzone.com",
-            issue_url="https://github.com/",
+            website="https://github.com/LokiLoop/redragon-m602ks-linux",
+            issue_url="https://github.com/LokiLoop/redragon-m602ks-linux/issues",
         )
         dlg.add_credit_section(
             "Протокол и исследования",

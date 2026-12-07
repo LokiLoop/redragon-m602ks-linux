@@ -19,10 +19,11 @@
     </p>
   </description>
   <launchable type="desktop-id">ru.redragon.M602KS.desktop</launchable>
-  <url type="homepage">https://www.redragonzone.com</url>
-  <developer_name>Свободная реализация</developer_name>
+  <url type="homepage">https://github.com/LokiLoop/redragon-m602ks-linux</url>
+  <url type="bugtracker">https://github.com/LokiLoop/redragon-m602ks-linux/issues</url>
+  <developer_name>LokiLoop</developer_name>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="1.0.0" date="2026-11-30"/>
+    <release version="1.0.0" date="2026-12-07"/>
   </releases>
 </component>
