@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Redragon M602-KS
+GenericName=Gaming mouse configuration
+GenericName[ru]=Настройка игровой мыши
+Comment=DPI, lighting, buttons and macros for Redragon M602-KS
+Comment[ru]=DPI, подсветка, кнопки и макросы для Redragon M602-KS
+Exec=redragon-m602ks
+TryExec=redragon-m602ks
+Icon=ru.redragon.M602KS
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=mouse;gaming;redragon;m602;dpi;macro;rgb;мышь;подсветка;макрос;
+StartupNotify=true
+StartupWMClass=ru.redragon.M602KS

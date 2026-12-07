@@ -1,0 +1,5 @@
+# Redragon M602-KS (SinoWealth BY24G)
+# 258a:002e — проводная мышь, 258a:002f — ресивер 2,4 ГГц.
+# TAG+="uaccess" выдаёт доступ активному пользователю сеанса без root.
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="002e", TAG+="uaccess", MODE="0660"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="002f", TAG+="uaccess", MODE="0660"

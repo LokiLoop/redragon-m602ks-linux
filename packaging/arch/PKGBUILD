@@ -1,0 +1,68 @@
+# Maintainer: LokiLoop <skrimw@gmail.com>
+pkgname=redragon-m602ks
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Native Linux control for Redragon M602-KS: DPI, buttons, macros, lighting"
+arch=('any')
+url="https://github.com/LokiLoop/redragon-m602ks-linux"
+license=('GPL-3.0-or-later')
+depends=(
+  'python'
+  'python-gobject'
+  'python-cairo'
+  'gtk4'
+  'libadwaita'
+  'libayatana-appindicator'
+)
+optdepends=(
+  'gnome-shell-extension-appindicator: иконка в трее GNOME'
+)
+install="$pkgname.install"
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('399c7917d37a07ab914a73f68160e46b54523c0e32777d2703d4f147ee8828a8')
+
+package() {
+  local appdir="$pkgdir/usr/lib/$pkgname"
+  install -d "$appdir/data/images" \
+    "$pkgdir/usr/bin" \
+    "$pkgdir/usr/share/applications" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
+    "$pkgdir/usr/share/metainfo" \
+    "$pkgdir/usr/lib/udev/rules.d"
+
+  cp -a "$srcdir/$pkgname-$pkgver/src/redragon_m602ks" "$appdir/"
+  cp -a "$srcdir/$pkgname-$pkgver/data/images/m602ks-mouse.png" \
+    "$appdir/data/images/"
+  cp -a "$srcdir/$pkgname-$pkgver/src/redragon_m602ks/integrity.py" \
+    "$appdir/integrity.py"
+  find "$appdir" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+  find "$appdir" -name '*.pyc' -delete 2>/dev/null || true
+
+  install -Dm644 "$srcdir/$pkgname-$pkgver/data/70-redragon-m602ks.rules" \
+    "$pkgdir/usr/lib/udev/rules.d/70-redragon-m602ks.rules"
+  install -Dm644 "$srcdir/$pkgname-$pkgver/data/ru.redragon.M602KS.desktop" \
+    "$pkgdir/usr/share/applications/ru.redragon.M602KS.desktop"
+  install -Dm644 "$srcdir/$pkgname-$pkgver/data/ru.redragon.M602KS.metainfo.xml" \
+    "$pkgdir/usr/share/metainfo/ru.redragon.M602KS.metainfo.xml"
+  install -Dm644 "$srcdir/$pkgname-$pkgver/data/icons/hicolor/scalable/apps/ru.redragon.M602KS.svg" \
+    "$pkgdir/usr/share/icons/hicolor/scalable/apps/ru.redragon.M602KS.svg"
+
+  cat > "$pkgdir/usr/bin/$pkgname" <<'LAUNCH'
+#!/bin/sh
+LIBDIR=/usr/lib/redragon-m602ks
+if [ -f "$LIBDIR/integrity.py" ]; then
+  python3 "$LIBDIR/integrity.py" --check --root "$LIBDIR" \
+    --app "Redragon M602-KS" >/dev/null 2>&1 || {
+      python3 "$LIBDIR/integrity.py" --check --root "$LIBDIR" \
+        --app "Redragon M602-KS" >&2
+      exit 3
+    }
+fi
+export PYTHONPATH="$LIBDIR${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m redragon_m602ks "$@"
+LAUNCH
+  chmod 0755 "$pkgdir/usr/bin/$pkgname"
+
+  python3 "$srcdir/$pkgname-$pkgver/packaging/tools/generate_integrity.py" \
+    "$appdir" --app "Redragon M602-KS"
+}

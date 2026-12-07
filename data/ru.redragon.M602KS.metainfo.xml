@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ru.redragon.M602KS</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Redragon M602-KS</name>
+  <summary>Настройка игровой мыши Redragon M602-KS</summary>
+  <summary xml:lang="en">Configure the Redragon M602-KS gaming mouse</summary>
+  <description>
+    <p>
+      Нативная программа для Linux/GNOME: DPI, частота опроса, подсветка,
+      назначение кнопок, макросы, заряд аккумулятора и резервные копии.
+    </p>
+    <p>
+      Настройки записываются в память мыши по протоколу SinoWealth BY24G
+      теми же пакетами, что использует официальный драйвер Redragon.
+      Поддерживаются проводной режим (258a:002e) и ресивер 2,4 ГГц
+      (258a:002f).
+    </p>
+  </description>
+  <launchable type="desktop-id">ru.redragon.M602KS.desktop</launchable>
+  <url type="homepage">https://www.redragonzone.com</url>
+  <developer_name>Свободная реализация</developer_name>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-11-30"/>
+  </releases>
+</component>
