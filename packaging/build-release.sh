@@ -14,6 +14,8 @@ rm -rf "$DIST"
 mkdir -p "$DIST"
 
 echo "==> Универсальный архив $NAME-$VERSION"
+rm -rf packaging/arch/src packaging/arch/pkg
+rm -f packaging/arch/*.pkg.tar.zst packaging/arch/*.tar.gz
 mkdir -p "$STAGE/$NAME-$VERSION"
 cp -a README.md LICENSE SECURITY.md install.sh uninstall.sh data docs src \
       packaging tests .gitignore "$STAGE/$NAME-$VERSION/"

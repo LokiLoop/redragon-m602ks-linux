@@ -19,7 +19,7 @@ optdepends=(
 )
 install="$pkgname.install"
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('399c7917d37a07ab914a73f68160e46b54523c0e32777d2703d4f147ee8828a8')
+sha256sums=('6e748f98e6ee167836e1386c9eb4141f69e469ccd86ffe5b124e692429bea0c3')
 
 package() {
   local appdir="$pkgdir/usr/lib/$pkgname"
